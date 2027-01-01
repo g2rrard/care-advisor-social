@@ -1,7 +1,7 @@
 """케어 어드바이저 카드뉴스 도구. 카드 1장 = page(파일명, 설명, 배경, 글자색, 제목HTML, body=, svg=, foot=)"""
 import json,os
 HERE=os.path.dirname(os.path.abspath(__file__))+'/'
-OUT=os.environ.get('CARDS_OUT','/tmp/cards/')
+OUT=os.path.join(os.environ.get('CARDS_OUT','/tmp/cards'),''); os.makedirs(OUT,exist_ok=True)
 os.makedirs(OUT,exist_ok=True)
 G,C,T,S,K,P='#5B5BD6','#EEEEFC','#4343B0','#F5B83D','#1E1C4B','#F7CFAE'
 B3=S
