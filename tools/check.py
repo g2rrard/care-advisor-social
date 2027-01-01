@@ -1,0 +1,23 @@
+"""게시 전 점검: python3 check.py YYYY-MM-DD ...  (하나라도 실패하면 종료 코드 1)"""
+import sys,os,re
+from PIL import Image
+root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+BAN=['최고','1위','유일','보장','완치','치료됩니다','낫습니다','100%','부작용 없','업계 최초']
+bad=0
+for d in sys.argv[1:]:
+    e=[]; q=f'{root}/queue/{d}.txt'
+    t=open(q).read() if os.path.exists(q) else ''
+    if not t.strip(): e.append('캡션 없음')
+    if len(t)>2200: e.append('캡션 2200자 초과')
+    if len(re.findall('#',t))>10: e.append('해시태그 10개 초과')
+    e+=[f'금지 표현: {w}' for w in BAN if w in t]
+    e+=[f'경력 표기 불일치: {y}년' for y in re.findall(r'(\d+)년 (?:넘|이상)',t) if y!='23']
+    if re.search(r'01\d-?\d{3,4}-?\d{4}|[\w.]+@[\w]+\.',t): e.append('연락처로 보이는 내용')
+    if '케어 어드바이저에' in t and '조언이 아닙니다' not in t: e.append('앱 소개 글에 비의료 안내 문구 없음')
+    for n in (1,2,3):
+        f=f'{root}/images/{d}/{n}.jpg'
+        if not os.path.exists(f): e.append(f'{n}.jpg 없음'); continue
+        i=Image.open(f)
+        if i.size!=(1080,1350) or i.format!='JPEG': e.append(f'{n}.jpg 규격 오류 {i.size} {i.format}')
+    print(d,'통과' if not e else e); bad+=bool(e)
+sys.exit(bool(bad))
