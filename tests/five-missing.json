@@ -1,0 +1,25 @@
+{
+ "caption": "연결 시험용. 이미지 주소가 없어 게시되지 않습니다.",
+ "files": [
+  {
+   "media_type": "IMAGE",
+   "image_url": "https://raw.githubusercontent.com/g2rrard/care-advisor-social/main/tests/no-such-image-1.jpg"
+  },
+  {
+   "media_type": "IMAGE",
+   "image_url": "https://raw.githubusercontent.com/g2rrard/care-advisor-social/main/tests/no-such-image-2.jpg"
+  },
+  {
+   "media_type": "IMAGE",
+   "image_url": "https://raw.githubusercontent.com/g2rrard/care-advisor-social/main/tests/no-such-image-3.jpg"
+  },
+  {
+   "media_type": "IMAGE",
+   "image_url": "https://raw.githubusercontent.com/g2rrard/care-advisor-social/main/tests/no-such-image-4.jpg"
+  },
+  {
+   "media_type": "IMAGE",
+   "image_url": "https://raw.githubusercontent.com/g2rrard/care-advisor-social/main/tests/no-such-image-5.jpg"
+  }
+ ]
+}
