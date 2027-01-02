@@ -15,6 +15,12 @@ for d in sys.argv[1:]:
     e+=[f'경력 표기 불일치: {y}년' for y in re.findall(r'(\d+)년 (?:넘|이상)',t) if y!='23']
     if re.search(r'01\d-?\d{3,4}-?\d{4}|[\w.]+@[\w]+\.',t): e.append('연락처로 보이는 내용')
     if '케어 어드바이저에' in t and '조언이 아닙니다' not in t: e.append('앱 소개 글에 비의료 안내 문구 없음')
+    fq=f'{root}/facebook/{d}.json'
+    fb=json.load(open(fq)) if os.path.exists(fq) else None
+    if not fb: e.append('페이스북 대기 파일 없음')
+    else:
+        if [p['url'] for p in fb['photos']]!=urls and urls: e.append('페이스북 카드 목록이 인스타그램과 다름')
+        if '프로필 링크' in fb['caption']: e.append('페이스북 글에 프로필 링크 표현')
     have=sorted(int(x[:-4]) for x in os.listdir(f'{root}/images/{d}') if re.fullmatch(r'\d+\.jpg',x)) if os.path.isdir(f'{root}/images/{d}') else []
     if not 3<=len(urls)<=10: e.append(f'카드 {len(urls)}장 (3~10장이어야 함)')
     if have!=list(range(1,len(urls)+1)): e.append(f'이미지 번호 {have}와 등록된 {len(urls)}장이 다름')
